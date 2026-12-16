@@ -3,23 +3,32 @@ services:
     image: postgres:17
     container_name: chamados-postgres
     restart: unless-stopped
-
     environment:
       POSTGRES_DB: ${DB_NAME:-chamados}
       POSTGRES_USER: ${DB_USER:-chamados}
       POSTGRES_PASSWORD: ${DB_PASSWORD:-chamados_dev}
-
     ports:
       - "127.0.0.1:5433:5432"
-
     volumes:
       - postgres_data:/var/lib/postgresql/data
-
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
-      interval: 10s
+      interval: 5s
       timeout: 5s
-      retries: 5
+      retries: 15
 
+  api:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/${DB_NAME:-chamados}
+      DB_USER: ${DB_USER:-chamados}
+      DB_PASSWORD: ${DB_PASSWORD:-chamados_dev}
+      JWT_SECRET: ${JWT_SECRET:-}
+      JWT_EXPIRATION_MS: ${JWT_EXPIRATION_MS:-3600000}
+    depends_on:
+      postgres:
+        condition: service_healthy
 volumes:
   postgres_data:
