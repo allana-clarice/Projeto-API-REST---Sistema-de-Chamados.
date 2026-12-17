@@ -174,10 +174,6 @@ docker rm chamados-mappers
 ./mvnw.cmd clean test
 ```
 
-Os testes unitários verificam regras de chamado e assinatura do JWT; eles não substituem testes de integração com PostgreSQL e Docker. Depois de subir o Compose, execute a pasta **01 — Demonstração obrigatória** da coleção Postman. Ela registra um novo solicitante, salva tokens, abre chamado, testa 403, assume, interage, resolve, consulta histórico e testa 401. As demais pastas cobrem validação, filtros, cancelamento e cadastros.
-
-Se o botão Send for utilizado manualmente, execute na ordem; o Postman salva automaticamente as variáveis da coleção. No Insomnia, caso os scripts não sejam importados, copie o token e o ID retornado para as respectivas requisições.
+Os testes unitários verificam regras de chamado e assinatura do JWT; eles não substituem testes de integração com PostgreSQL e Docker. 
 
 Opcionalmente, com a API rodando e Python 3 instalado, execute `python scripts/smoke.py` para verificar 47 respostas HTTP. O projeto precisa ser validado localmente com o Compose na configuração Spring Boot 4.2.0.
-
-Antes de enviar o link no Google Sala de Aula, rode e teste o projeto **na própria máquina**, revise o código e faça seus commits de ajustes reais. Confirme que o último commit da branch main contém a versão validada.
