@@ -180,15 +180,4 @@ Se o botão Send for utilizado manualmente, execute na ordem; o Postman salva au
 
 Opcionalmente, com a API rodando e Python 3 instalado, execute `python scripts/smoke.py` para verificar 47 respostas HTTP. O projeto precisa ser validado localmente com o Compose na configuração Spring Boot 4.2.0.
 
-## Entrega no GitHub
-
-Registre os commits localmente por etapa de implementação. Crie um repositório público vazio na sua conta, sem README automático. Depois, na pasta do projeto:
-
-```bash
-git status
-git log --oneline
-git remote add origin https://github.com/SEU-USUARIO/sistema-chamados.git
-git push -u origin main
-```
-
 Antes de enviar o link no Google Sala de Aula, rode e teste o projeto **na própria máquina**, revise o código e faça seus commits de ajustes reais. Confirme que o último commit da branch main contém a versão validada.
